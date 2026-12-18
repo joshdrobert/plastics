@@ -75,3 +75,93 @@ Expanded footprint ÷ unexpanded sheet area
 [Expansion Limits of Meshed Split-Thickness Skin Grafts](https://pmc.ncbi.nlm.nih.gov/articles/PMC11894795/)
 
 [Further reading on PubMed](https://pubmed.ncbi.nlm.nih.gov/24126474/)
+
+## Additional measures
+
+### [Cranial vault asymmetry](./cvai/)
+
+100 × absolute difference ÷ shorter diagonal
+
+First diagonal (mm): 150.0, Second diagonal (mm): 140.0 → 7.143 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC7206465/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10205121/)
+
+### [Cephalic index](./cephalic-index/)
+
+100 × maximal width ÷ maximal length
+
+Biparietal diameter (mm): 136.0, Occipitofrontal diameter (mm): 170.0 → 80.0 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC8494004/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10684009/)
+
+### [Relative arm volume change](./arm-rvc/)
+
+100 × [(affected follow-up × opposite baseline) ÷ (affected baseline × opposite follow-up) − 1]
+
+Affected baseline (mL): 2000.0, Affected follow-up (mL): 2310.0, Opposite baseline (mL): 2000.0, Opposite follow-up (mL): 2100.0 → 10.0 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC2952286/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13271979/)
+
+### [Weight-adjusted arm change](./arm-wac/)
+
+100 × [(follow-up volume × baseline weight) ÷ (baseline volume × follow-up weight) − 1]
+
+Baseline volume (mL): 2000.0, Follow-up volume (mL): 2310.0, Baseline weight (kg): 60.0, Follow-up weight (kg): 63.0 → 10.0 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC7882272/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5497342/)
+
+### [Limb segment volume](./limb-frustum/)
+
+Separation × (proximal² + proximal × distal + distal²) ÷ (12π)
+
+Proximal circumference (cm): 24.0, Distal circumference (cm): 22.0, Separation (cm): 4.0 → 168.492 mL
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC7016742/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8133335/)
+
+### [Cleft lip height asymmetry](./lip-height/)
+
+100 × absolute difference ÷ unaffected height
+
+Repaired side (mm): 9.0, Unaffected side (mm): 10.0 → 10.0 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC4708256/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8106071/)
+
+### [Finger total active motion](./finger-tam/)
+
+Sum of active flexion − sum of extension deficits
+
+MCP flexion (°): 85.0, PIP flexion (°): 100.0, DIP flexion (°): 65.0, MCP deficit (°): 5.0, PIP deficit (°): 10.0, DIP deficit (°): 5.0 → 230.0 °
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC10935866/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7735541/)
+
+### [Body mass index](./body-mass-index/)
+
+Weight ÷ (height in metres)²
+
+Weight (kg): 81.0, Height (cm): 180.0 → 25.0 kg/m²
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC5606431/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10008301/)
+
+### [Mosteller surface area](./mosteller/)
+
+√(height × weight ÷ 3600)
+
+Height (cm): 180.0, Weight (kg): 80.0 → 2.0 m²
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC10054496/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9891482/)
+
+### [Total weight loss](./total-weight-loss/)
+
+100 × (initial − current) ÷ initial
+
+Initial weight (kg): 120.0, Current weight (kg): 84.0 → 30.0 %
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC11700042/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3744630/)
+
+### [Palpebral fissure height](./fissure-height/)
+
+MRD1 + MRD2
+
+MRD1 (mm): 4.0, MRD2 (mm): 5.0 → 9.0 mm
+
+[Method](https://pmc.ncbi.nlm.nih.gov/articles/PMC9805617/) · [Related study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8376882/)
