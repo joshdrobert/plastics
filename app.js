@@ -1,13 +1,14 @@
 'use strict';
+const refs=[[24553558, "External validation of revised Baux"], [14652419, "Accuracy of wound measurements"], [37300857, "Assessing surface area in a plastic surgery unit"], [12800961, "Design of the basic Z-plasty"], [24126474, "True meshing ratios of skin graft meshers"]],tips=["Enter age in years and burn extent as a percentage. Confirm inhalation injury status before calculating. Report the score in points, separate from mortality probability.", "Trace the same wound at baseline and follow-up. Keep the acquisition scale and tracing method consistent. Reversing the visits changes the denominator.", "Outline the full graft footprint and the part judged viable and adherent. Measure both on the same image and record the assessment date.", "Measure the central limb along the original scar. Check that both lateral limbs have the same length and each forms a 60\u00b0 angle. The estimate assumes ideal geometry.", "Trace the unexpanded sheet first. After expansion, trace the outside perimeter using the same scale. Keep graft take separate because it measures viability."],groups=["Burn assessment", "Serial visits", "Graft assessment", "Scar geometry", "Graft geometry"]
 const $=id=>document.getElementById(id)
 const picker=[...document.querySelectorAll('.picker a')]
 let current, last, demo=false, transfer,active,version=0
 const rounds=(n,d=3)=>n===0?'0':Math.abs(n)<.001?Number(n.toPrecision(3)).toString():Number(n.toFixed(d)).toString()
-const choices=(name,i)=>name==='CHA₂DS₂-VA'&&i===2?['Under 65','65–74','75 or older']:name==='Duke treadmill score'&&i===2?['None','Nonlimiting','Exercise-limiting']:null
+const choices=()=>null
 function field([label,min,max,example],i){
  const k='v'+i,opt=choices(current.name,i)
  const unit=label.match(/ \(([^()]+)\)$/)?.[1]||''
- const title=opt?(current.name==='CHA₂DS₂-VA'?'Age (years)':'Angina during exercise'):label.replace(/ \([^()]+\)$/,'')
+ const title=label.replace(/ \([^()]+\)$/,'')
  if(unit==='yes/no')return '<div class="field" role="group" aria-labelledby="label'+i+'"><span id="label'+i+'">'+title+'</span><div class="switch">'+['No','Yes'].map((x,j)=>'<label><input type="radio" name="'+k+'" value="'+j+'">'+x+'</label>').join('')+'</div></div>'
  if(opt)return '<label class="field">'+title+'<span class="control"><select id="'+k+'"><option value="">Choose</option>'+opt.map((x,j)=>'<option value="'+j+'">'+x+'</option>').join('')+'</select></span></label>'
  const integer=unit==='integer'
@@ -42,7 +43,8 @@ function calculate(){
  const pair=(id,values,text)=>{transfer={id,values,demo};$('pair').hidden=false;$('pair').textContent=text+' →'}
 }
 function show(idx,carry){
- active=idx;current=models[idx];demo=carry?.demo??false;const m=current
+ active=idx;current=models[idx];
+ $('second').href='https://pubmed.ncbi.nlm.nih.gov/'+refs[idx][0]+'/';$('second').textContent=refs[idx][1]+' ↗';$('steps').textContent=tips[idx];$('focusLabel').textContent=groups[idx];demo=carry?.demo??false;const m=current
  picker.forEach((e,i)=>i===idx?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'))
  document.title=m.name+' · '+specialty
  $('title').textContent=m.name;$('purpose').textContent=m.purpose;$('hint').textContent=m.limit
@@ -54,10 +56,10 @@ function show(idx,carry){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('work').animate([{opacity:.98,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:240})
 }
 function route(){
- const id=Math.max(0,models.findIndex(m=>'#'+m.slug===location.hash))
+ const id=models.findIndex(m=>location.hash?'#'+m.slug===location.hash:location.pathname.split('/').includes(m.slug));if(id<0)return show(Number(document.body.dataset.tool))
  const carry=transfer?.id===id&&transfer?.selected?transfer:null;show(id,carry)
 }
-$('pair').onclick=()=>{if(transfer){transfer.selected=true;location.hash=models[transfer.id].slug}}
+$('pair').onclick=()=>{if(transfer){transfer.selected=true;try{history.pushState(null,'',picker[transfer.id].href);route();$('title').focus()}catch{history.pushState(null,'','#'+models[transfer.id].slug);route()}}}
 $('example').onclick=()=>{current.fields.forEach((f,i)=>set(i,f[3]));demo=true;calculate()}
 $('clear').onclick=()=>{show(active);$('fields').querySelector('input,select')?.focus({preventScroll:true})}
 $('fields').oninput=()=>{calculate()}
@@ -66,7 +68,7 @@ $('copy').onclick=async()=>{
  const v=version,text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([l],i)=>l+' '+(l.includes('yes/no')?(raw(i)==='1'?'Yes':'No'):$('v'+i)?.selectedOptions?.[0]?.textContent??raw(i))).join(' · ')+'\n'+current.url
  try{await navigator.clipboard.writeText(text);if(v===version)$('copy').textContent='Copied'}catch{if(v===version){const range=document.createRange();range.selectNodeContents($('readout'));getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent='Select and copy'}}
 }
-addEventListener('hashchange',()=>{route();$('title').focus({preventScroll:true});if(innerWidth<761)$('work').scrollIntoView({block:'start'})})
+addEventListener('popstate',()=>{if(!location.hash)route()});addEventListener('hashchange',()=>{route();$('title').focus({preventScroll:true});if(innerWidth<761)$('work').scrollIntoView({block:'start'})})
 addEventListener('pageshow',e=>{if(e.persisted)show(active)})
 route()
 
@@ -86,6 +88,7 @@ function explain([a,b,c,d,e,f,g,h],r){
  const marks=n=>'<div class="marks">'+Array.from({length:n},(_,i)=>'<span class="'+(i<r?'on':'')+'">'+(i+1)+'</span>').join('')+'</div>'
  let body=''
  switch(current.name){
+ case 'Graft expansion ratio':body=rule(a,b,'Expanded','Original','cm²')+facts(['Area change',fmt(a-b)+' cm²']);break
  case 'Revised Baux score':body=split([a,b,17*c],['Age','Burn area','Inhalation']);break
  case 'Wound area reduction':body=rule(a,b,'Baseline','Current','cm²')+facts(['Area change',fmt(b-a)+' cm²']);break
  case 'Skin graft take':body=ring(r,'Graft take')+facts(['Area without take',fmt(b-a)+' cm²']);break
@@ -98,7 +101,7 @@ function explain([a,b,c,d,e,f,g,h],r){
 const sheetCalculate=calculate
 calculate=function(){sheetCalculate();sheetUpdate()}
 function sheetUpdate(){
- $('fig').textContent='Fig. 0'+(active+1)+' / 04'
+ $('fig').textContent='Fig. 0'+(active+1)+' / 05'
  $('print').disabled=!last
  $('print').textContent=demo?'Print example ↗':'Print sheet ↗'
 }
