@@ -24,7 +24,7 @@ function cross(name,[a,b,c,d,e,f]){
  return ''
 }
 function calculate(){
- version++;$('fields').inert=demo;if($('quick'))$('quick').inert=demo;$('breakdown').replaceChildren();$('mode').hidden=!demo;$('clear').textContent=demo?'Start blank':'Clear';last=null;transfer=null;$('copy').disabled=true;$('copy').textContent='Copy result';$('pair').hidden=true;$('value').textContent='';$('summary').textContent=''
+ document.getElementById('manualCopy')?.remove();version++;$('fields').inert=demo;if($('quick'))$('quick').inert=demo;$('breakdown').replaceChildren();$('mode').hidden=!demo;$('clear').textContent=demo?'Start blank':'Clear';last=null;transfer=null;$('copy').disabled=true;$('copy').textContent='Copy result';$('pair').hidden=true;$('value').textContent='';$('summary').textContent=''
  const nums=[];let error='',missing=0
  current.fields.forEach(([label,min,max],i)=>{
   const rawValue=raw(i).trim().replace('−','-'),x=Number(rawValue)
@@ -69,8 +69,11 @@ $('clear').onclick=()=>{show(active);$('fields').querySelector('input,select')?.
 $('fields').oninput=()=>{calculate()}
 $('copy').onclick=async()=>{
  if(last===null)return
- const v=version,text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([l],i)=>l+' '+(l.includes('yes/no')?(raw(i)==='1'?'Yes':'No'):$('v'+i)?.selectedOptions?.[0]?.textContent??raw(i))).join(' · ')+'\n'+current.url
- try{await navigator.clipboard.writeText(text);if(v===version)$('copy').textContent='Copied'}catch{if(v===version){const range=document.createRange();range.selectNodeContents($('readout'));getSelection().removeAllRanges();getSelection().addRange(range);$('copy').textContent='Select and copy'}}
+ const v=version,text=(demo?'Example · ':'')+current.name+' — '+last+'\n'+current.fields.map(([l],i)=>l+' '+(l.includes('yes/no')?(raw(i)==='1'?'Yes':'No'):$('v'+i)?.selectedOptions?.[0]?.textContent??raw(i))).join(' · ')+(document.querySelector('#breakdown .contextResult')?'\n'+Array.from(document.querySelectorAll('#breakdown .contextResult .fact'),row=>[...row.children].map(el=>el.textContent).join(' ')).join(' · '):'')+'\n'+current.url
+ try{await navigator.clipboard.writeText(text);if(v===version)$('copy').textContent='Copied'}catch{if(v===version){const note=$('manualCopy')||document.createElement('textarea')
+ note.id='manualCopy';note.readOnly=true;note.setAttribute('aria-label','Complete calculation for manual copy')
+ note.value=text;note.style.cssText='display:block;width:100%;min-width:0;box-sizing:border-box;font:16px/1.5 system-ui;height:10rem;color:#132331;background:white;border:1px solid currentColor;border-radius:8px;padding:12px'
+ $('copy').after(note);note.focus();note.select();$('copy').textContent='Copy selected text manually'}}
 }
 addEventListener('popstate',()=>{if(!location.hash)route()});addEventListener('hashchange',()=>{route();$('title').focus({preventScroll:true});if(innerWidth<761)$('work').scrollIntoView({block:'start'})})
 addEventListener('pageshow',e=>{if(e.persisted)show(active)})
@@ -110,6 +113,11 @@ function explain([a,b,c,d,e,f,g,h],r){
  if(current.slug==='lip-height')details.unshift(['Repaired − unaffected',fmt(a-b)+' mm'])
  if(current.slug==='octa-scale')details.unshift(['Linear factor',fmt(r/b)+' ×'])
  body=facts(...details)
+ }
+ if(current.slug==='arm-rvc'||current.slug==='arm-wac'){
+  const arm=100*(b-a)/a,ref=100*(d-c)/c
+  const pct=x=>(x>0?'+':'')+fmt(x)+'%'
+  body='<div class="contextResult">'+facts(['Arm change before adjustment',pct(arm)],[current.slug==='arm-rvc'?'Opposite arm change':'Weight change',pct(ref)],['Adjusted − unadjusted',fmt(Math.abs(r-arm)<1e-10?0:r-arm)+' pp'])+'</div>'
  }
  box.innerHTML=body
 }
